@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>脚本执行 SOP 工作台</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>脚本执行 SOP 工作台</h1>
+    <p class="meta"><span id="versionLabel">版本 v1</span> · <span id="updatedLabel">尚未更新</span></p>
+  </div>
+  <nav class="top-actions" aria-label="全局操作">
+    <button id="previewBtn" type="button" class="btn primary">当前生效版 SOP</button>
+    <button id="exportBtn" type="button" class="btn">导出 JSON</button>
+    <label class="btn file-btn" for="importFile">导入 JSON</label>
+    <input id="importFile" type="file" accept="application/json,.json" hidden>
+    <button id="resetBtn" type="button" class="btn danger-ghost">恢复示例数据</button>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="canvas-panel" aria-label="SOP 画布">
+    <div class="canvas-toolbar">
+      <button id="addStepBtn" type="button" class="btn primary">＋ 新增步骤</button>
+      <button id="autoLayoutBtn" type="button" class="btn">自动排布</button>
+      <span class="spacer"></span>
+      <button id="zoomOutBtn" type="button" class="btn icon-btn" aria-label="缩小画布">−</button>
+      <span id="zoomLabel" class="zoom-label">100%</span>
+      <button id="zoomInBtn" type="button" class="btn icon-btn" aria-label="放大画布">＋</button>
+      <button id="resetViewBtn" type="button" class="btn">重置视图</button>
+    </div>
+    <p class="canvas-hint">拖拽节点调整位置 · 拖拽空白处平移画布 · 滚轮缩放 · 点击节点在右侧编辑</p>
+    <div id="viewport" class="viewport">
+      <div id="world" class="world">
+        <svg id="links" class="links" width="4000" height="3000" aria-hidden="true"></svg>
+        <div id="nodes" class="nodes"></div>
+      </div>
+      <p id="emptyCanvas" class="empty-canvas" hidden>还没有步骤，点击「新增步骤」开始。</p>
+    </div>
+  </section>
+
+  <aside class="sidebar" aria-label="编辑面板">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="step" role="tab">步骤</button>
+      <button type="button" class="tab" data-tab="rules" role="tab">规则</button>
+      <button type="button" class="tab" data-tab="quotes" role="tab">素材句</button>
+      <button type="button" class="tab" data-tab="docs" role="tab">模板</button>
+    </div>
+    <div id="tab-step" class="tab-page"></div>
+    <div id="tab-rules" class="tab-page" hidden></div>
+    <div id="tab-quotes" class="tab-page" hidden></div>
+    <div id="tab-docs" class="tab-page" hidden></div>
+  </aside>
+</main>
+
+<div id="previewOverlay" class="overlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="dialog-head">
+      <h2 id="previewTitle">当前生效版 SOP</h2>
+      <button id="closePreviewBtn" type="button" class="btn icon-btn" aria-label="关闭预览">✕</button>
+    </div>
+    <p class="meta" id="previewMeta"></p>
+    <div id="previewBody" class="preview-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

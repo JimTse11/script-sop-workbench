@@ -1,0 +1,13 @@
+# 操作系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 本地导出的数据备份
+*.json.bak
+script-sop-workbench-v*.json
+
+# 日志与临时文件
+*.log
+tmp/
